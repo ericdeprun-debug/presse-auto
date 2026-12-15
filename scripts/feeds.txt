@@ -1,0 +1,14 @@
+# Un flux par ligne : Nom | adresse. Les lignes qui commencent par # sont ignorées.
+Automobile Propre | https://www.automobile-propre.com/feed/
+Journal de l’Automobile | https://www.journalauto.com/feed/
+Caradisiac | https://www.caradisiac.com/rss/
+L’argus | https://www.largus.fr/rss.xml
+Auto Plus | https://www.autoplus.fr/rss.xml
+Auto-Moto | https://www.auto-moto.com/feed/
+Turbo | https://www.turbo.fr/rss.xml
+Automobile Magazine | https://www.automobile-magazine.fr/rss.xml
+Automobile-Sportive | https://www.automobile-sportive.com/feed/
+Actu-automobile | https://www.actu-automobile.com/feed/
+Moteurnature | https://www.moteurnature.com/feed/
+Le Moniteur Automobile | https://www.lemoniteurautomobile.be/feed/
+La Revue Automobile | https://www.larevueautomobile.com/feed/
