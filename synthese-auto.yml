@@ -1,0 +1,42 @@
+name: Synthèse auto
+
+on:
+  schedule:
+    - cron: "30 5 * * *"   # 5 h 30 UTC, soit 6 h 30 ou 7 h 30 à Paris
+  workflow_dispatch:
+    inputs:
+      from:
+        description: "Début de période (AAAA-MM-JJ). Vide = hier"
+        required: false
+      to:
+        description: "Fin de période (AAAA-MM-JJ). Vide = même jour que le début"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: synthese-auto
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Installer l’analyseur XML
+        run: npm install --no-save fast-xml-parser@4
+      - name: Générer la page
+        run: node scripts/synthese-auto.mjs
+        env:
+          FROM: ${{ inputs.from }}
+          TO: ${{ inputs.to }}
+      - name: Enregistrer la page
+        run: |
+          git config user.name "synthese-auto-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add synthese
+          git diff --cached --quiet || git commit -m "Synthèse auto du $(date -u +%F)"
+          git push
